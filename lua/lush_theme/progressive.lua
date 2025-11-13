@@ -84,11 +84,9 @@ gen.gen_base = function(palette)
 	local diag = {}
 
 	if vim.o.background == "light" then
-		vim.notify("Using light variant")
 		ops = utils.light.ops
 		diag = utils.light.diag
 	else
-		vim.notify("Using dark variant")
 		ops = utils.dark.ops
 		diag = utils.dark.diag
 
@@ -121,17 +119,20 @@ gen.gen_base = function(palette)
 end
 
 local palettes = {
-	bluish = { bg = hsl(220, 25, 65), fg = hsl(220, 5, 5), accent = hsl(240, 25, 35) },
+	bluish = { bg = hsl(220, 25, 85), fg = hsl(220, 5, 5), accent = hsl(240, 25, 35) },
 	beige = { bg = hsl(40, 25, 80), fg = hsl(100, 15, 15), accent = hsl(20, 35, 35) },
-	pink = { bg = hsl(0, 40, 90), fg = hsl(180, 25, 15), accent = hsl(20, 35, 35) },
-	green = { bg = hsl(100, 30, 90), fg = hsl(100, 25, 5), accent = hsl(0, 40, 25) },
+	pink = { bg = hsl(0, 35, 90), fg = hsl(180, 5, 5), accent = hsl(20, 35, 35) },
+	green = { bg = hsl(100, 25, 100), fg = hsl(100, 25, 5), accent = hsl(0, 40, 25) },
+	combo_red_blue = { bg = hsl(220, 25, 85), fg = hsl(20, 65, 45), accent = hsl(0, 40, 25) },
+	combo_blue_red = { bg = hsl(20, 65, 45), fg = hsl(220, 25, 85), accent = hsl(0, 40, 10) },
+	combo_black_white = { bg = hsl(220, 15, 100), fg = hsl(220, 5, 5), accent = hsl(240, 25, 35) },
 }
 
 ---@diagnostic disable: undefined-global
 local theme = lush(function(injected_functions)
 	local sym = injected_functions.sym
 
-	local palette = palettes.beige
+	local palette = palettes.green
 	local base = gen.gen_base(palette)
 
 	local ops = base.ops
