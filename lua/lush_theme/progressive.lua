@@ -138,6 +138,7 @@ local theme = lush(function(injected_functions)
 		Todo({ fg = base.accent, gui = "bold,italic" }),
 
 		-- Treesitter equivalents
+		sym("@variable")({ Text }),
 		sym("@text.title")({ Title }),
 	}
 end)
